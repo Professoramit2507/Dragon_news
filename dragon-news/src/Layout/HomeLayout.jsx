@@ -11,6 +11,7 @@ const HomeLayout = () => {
         <div>
             <header>
                 <Header></Header>
+                {import.meta.env.VITE_name}
                 <section className='w-11/12 mx-auto mt-4'>
                     <LatestNews></LatestNews>
                 </section>

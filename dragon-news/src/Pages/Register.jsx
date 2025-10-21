@@ -1,21 +1,33 @@
 import React, { use } from 'react';
-import { Link } from 'react-router';
+import { Link,  useNavigate } from 'react-router';
 import { AuthContext } from '../Components/Provider/AuthProvider';
 
 const Register = () => {
-    const {createUser,setUser} = use(AuthContext)
+    const {createUser,setUser,upPro} = use(AuthContext)
+   // const location = useLocation()
+    //console.log(location)
+    const navigate = useNavigate()
     const handleRegister = (e) => {
         e.preventDefault()
-        console.log('Register btn clicked!')
+        //console.log('Register btn clicked!')
         const name = e.target.name.value
         const photo = e.target.photo.value
         const email = e.target.email.value
         const password = e.target.password.value
-        console.log({name,photo,email,password})
+        //console.log({name,photo,email,password})
         createUser(email,password)
         .then((result) => {
             //console.log(result.user)
-            setUser(result)
+            upPro({ displayName: name, photoURL: photo})
+            .then(()=>{
+
+              setUser({...result.user,displayName: name, photoURL: photo})
+            })
+            .catch((error)=> {
+              console.log(error)
+              setUser(result.user)
+            })
+            navigate('/auth/login')
         })
         .catch((error)=> {
            alert(error.message)

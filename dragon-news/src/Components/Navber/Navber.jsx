@@ -29,7 +29,7 @@ const Navber = () => {
                 
             </div>
             <div className='login-btn flex gap-2'>
-                <img src={btnImg} alt="" />
+                <img className='w-12 rounded-full' src={`${user?user.photoURL:btnImg}`} alt="" />
                 {
                     user? <button onClick={handleLogout} className='btn btn-primary px-8 text-[16px]'>
                     LogOut

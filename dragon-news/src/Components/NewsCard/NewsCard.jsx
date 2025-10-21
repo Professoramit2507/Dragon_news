@@ -17,9 +17,10 @@ import React from "react";
 import { FaEye, FaStar } from "react-icons/fa";
 import { BsShareFill } from "react-icons/bs";
 import { CiBookmark } from "react-icons/ci";
+import { Link } from "react-router";
 
 const NewsCard = ({ news }) => {
-  const { title, author, rating, total_view, thumbnail_url, details } = news;
+  const {id, title, author, rating, total_view, thumbnail_url, details } = news;
 
   return (
     <div className="bg-white shadow-md rounded-xl p-4 w-full max-w-md mx-auto">
@@ -61,9 +62,9 @@ const NewsCard = ({ news }) => {
       {/* Details */}
       <p className="text-sm text-gray-600 mb-2">
         {details.length > 150 ? `${details.slice(0, 150)}...` : details}
-        <span className="text-orange-500 font-medium cursor-pointer ml-1">
+        <Link to={`/news-details/${id}`} className="text-orange-500 font-medium cursor-pointer ml-1">
           Read More
-        </span>
+        </Link>
       </p>
 
       {/* Footer */}

@@ -1,10 +1,10 @@
 import React, { use } from 'react';
 import { NavLink } from 'react-router';
 
-const catagoriPromise = fetch("../../../public/categories.json")
+const catagoriPromise = fetch("/categories.json")
 .then(res => res.json())
 const Catagori = () => {
-    console.log(catagoriPromise)
+   // console.log(catagoriPromise)
     const catagories = use(catagoriPromise)
     return (
         <div>

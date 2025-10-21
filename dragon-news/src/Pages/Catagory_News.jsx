@@ -26,7 +26,7 @@ const Catagory_News = () => {
         { 
 
             const filterNews = singleData.filter((news) => news.category_id == id)
-              console.log(filterNews)
+              //console.log(filterNews)
               setcatagoriNews(filterNews)
         }
 
